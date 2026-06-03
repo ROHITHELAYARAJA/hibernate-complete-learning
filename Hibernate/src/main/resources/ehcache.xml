@@ -1,0 +1,26 @@
+<!--
+    Ehcache configuration for Hibernate Second-Level Cache.
+
+    This file must be placed in src/main/resources/ so Maven copies it
+    to the classpath root (target/classes/ehcache.xml).
+
+    hibernate.cfg.xml references it as: ehcache.xml
+    which resolves relative to the classpath root.
+ -->
+<config xmlns="http://www.ehcache.org/v3">
+    <!--
+            Cache region for the Alien entity.
+            The alias MUST match the fully-qualified class name of the entity.
+            Hibernate uses the class name as the cache region key.
+         -->
+    <cache alias="org.example.Alien">
+        <!--  Key type = the @Id field type of Alien (int → Integer)  -->
+        <!-- <key-type>java.lang.Integer</key-type> -->
+        <!--  Value type = the entity class itself  -->
+        <!-- <value-type>org.example.Alien</value-type> -->
+        <resources>
+            <!--  Store up to 1000 Alien objects in heap memory  -->
+            <heap unit="entries">1000</heap>
+        </resources>
+    </cache>
+</config>
